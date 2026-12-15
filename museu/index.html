@@ -152,16 +152,33 @@ h1{font-size:128px}h2{font-size:92px}
 #recebe .cards{grid-template-columns:repeat(3,1fr)}
 #recebe .card{min-height:380px}
 /* piramide */
-#pira{padding-top:90px;padding-bottom:70px}
-.pyr{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:26px}
-.pr{width:var(--w);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-radius:10px;background:linear-gradient(90deg,rgba(138,100,22,.35),rgba(217,168,58,.22),rgba(138,100,22,.35));border:1px solid rgba(217,168,58,.4)}
-.pr span{font-family:var(--fd);font-size:28px;color:var(--ink)}
-.pr b{font-family:var(--fd);font-size:34px;font-weight:800;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pr.hot{border:2px solid var(--yel);box-shadow:0 0 40px rgba(255,230,0,.25)}
-.pr.hot b{-webkit-text-fill-color:var(--yel)}
-.pyr-end{margin-top:26px;text-align:center;align-self:center}
-.pyr-src{position:absolute;right:150px;top:84px;font-size:16px;color:var(--lab)}
-#pira h2{font-size:76px}
+#pira{justify-content:flex-start;padding-top:110px}
+#pira h2{font-size:72px}
+.pyr2{position:relative;margin-top:40px;margin-left:60px}
+.lyw{position:absolute;inset:0}
+.ly{position:absolute;left:0;width:100%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,color-mix(in srgb,#E9C766 calc(var(--l)*100%),#3a2a0c),color-mix(in srgb,#C8952E calc(var(--l)*100%),#241906))}
+.ly span{font-family:var(--fd);font-weight:700;font-size:27px;color:#F4ECD8;letter-spacing:.01em}
+.ly.top{align-items:flex-end;padding-bottom:10px}.ly.top span{font-size:22px}
+.ly.dk span{color:#1a1205}
+.lyw.hot .ly{background:linear-gradient(180deg,#FFF27A,#FFE600 60%,#E0B800);filter:none}
+.lyw.hot .ly span{color:#1a1205}
+.pc{position:absolute;transform:translateY(-50%);display:flex;align-items:center;gap:14px;white-space:nowrap}
+.pc i{display:block;width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.pc b{font-family:var(--fd);font-weight:800;font-size:38px;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lyw.hot .pc b{-webkit-text-fill-color:var(--yel);font-size:50px}
+.lyw.hot .pc i{background:linear-gradient(90deg,transparent,var(--yel))}
+.side{position:absolute;left:-70px;width:2px;background:linear-gradient(180deg,transparent,rgba(217,168,58,.6),transparent)}
+.side span{position:absolute;left:-14px;top:50%;transform:translate(-100%,-50%) rotate(-90deg);transform-origin:right center;font-family:var(--fd);font-size:16px;letter-spacing:.4em;color:var(--sec);white-space:nowrap}
+.side.act{background:linear-gradient(180deg,transparent,var(--gold-l),transparent)}.side.act span{color:var(--gold)}
+.pyr-call{position:absolute;right:150px;top:330px;width:520px;padding:40px 40px 36px;border-radius:22px;border:1px solid rgba(217,168,58,.35);background:rgba(15,11,6,.78);backdrop-filter:blur(6px)}
+.pyr-vs{display:flex;align-items:flex-start;gap:20px}
+.pyr-vs>div{flex:1}.pyr-vs b{display:block;font-family:var(--fd);font-weight:800;font-size:84px;line-height:1}
+.pyr-vs b.dim{color:var(--sec)}.pyr-vs span{display:block;margin-top:10px;font-size:20px;color:var(--sup);line-height:1.35}
+.pyr-vs em{font-style:normal;font-size:46px;color:var(--gold);margin-top:14px}
+.pyr-call p{margin-top:28px;padding-top:24px;border-top:1px solid rgba(217,168,58,.25);font-size:28px;line-height:1.35}
+.pyr-call p b{color:var(--sec)}
+.pyr-src{position:absolute;right:150px;top:700px;width:520px;font-size:15px;color:var(--lab)}
 /* fragmentos do filme */
 .slide{isolation:isolate}
 .frag{position:absolute;top:0;bottom:0;z-index:-1;pointer-events:none;background:center/cover no-repeat;opacity:.34;transform:scale(1.06);transition:transform 14s linear}
@@ -359,16 +376,42 @@ html[data-role=presenter] #stage,html[data-role=presenter] #dust,html[data-role=
 <section class="slide" id="pira" data-note="Pirâmide de aprendizagem (versão popular atribuída a William Glasser). Os números são ilustrativos, não vêm de um estudo. O recado: quanto mais ativo, mais fica.">
   <div class="eb a">pirâmide de aprendizagem</div>
   <h2 class="a" style="--d:.15">Quanto você guarda <span class="gold">do que aprende?</span></h2>
-  <div class="pyr">
-      <div class="pr fr" style="--w:30.0%" data-note="Ler: 10%."><span>Ler</span><b>10%</b></div>
-      <div class="pr fr" style="--w:41.5%" data-note="Ouvir: 20%."><span>Ouvir</span><b>20%</b></div>
-      <div class="pr fr" style="--w:53.0%" data-note="Ver: 30%."><span>Ver</span><b>30%</b></div>
-      <div class="pr fr" style="--w:64.5%" data-note="Ver e ouvir: 50%."><span>Ver e ouvir</span><b>50%</b></div>
-      <div class="pr fr hot" style="--w:76.0%" data-note="Conversar e discutir: 70%."><span>Conversar e discutir</span><b>70%</b></div>
-      <div class="pr fr" style="--w:87.5%" data-note="Fazer, praticar: 80%."><span>Fazer, praticar</span><b>80%</b></div>
-      <div class="pr fr" style="--w:99.0%" data-note="Ensinar: 95%."><span>Ensinar</span><b>95%</b></div>
+  <div class="pyr2" style="width:980px;height:620px">
+    <div class="side a" style="--d:.4;top:0;height:347px"><span>passivo</span></div>
+    <div class="side act a" style="--d:.4;top:354px;height:259px"><span>ativo</span></div>
+      <div class="lyw fr" data-note="Ler: 10%.">
+        <div class="ly top" style="top:0.0px;height:81.6px;clip-path:polygon(50.00% 0, 50.00% 0, 56.58% 100%, 43.42% 100%);--l:0.00"><span>Ler</span></div>
+        <div class="pc" style="top:40.8px;left:544.2px"><i></i><b>10%</b></div>
+      </div>
+      <div class="lyw fr" data-note="Ouvir: 20%.">
+        <div class="ly" style="top:88.6px;height:81.6px;clip-path:polygon(42.86% 0, 57.14% 0, 63.72% 100%, 36.28% 100%);--l:0.17"><span>Ouvir</span></div>
+        <div class="pc" style="top:129.4px;left:614.2px"><i></i><b>20%</b></div>
+      </div>
+      <div class="lyw fr" data-note="Ver: 30%.">
+        <div class="ly" style="top:177.1px;height:81.6px;clip-path:polygon(35.71% 0, 64.29% 0, 70.86% 100%, 29.14% 100%);--l:0.33"><span>Ver</span></div>
+        <div class="pc" style="top:217.9px;left:684.2px"><i></i><b>30%</b></div>
+      </div>
+      <div class="lyw fr" data-note="Ver e ouvir: 50%.">
+        <div class="ly" style="top:265.7px;height:81.6px;clip-path:polygon(28.57% 0, 71.43% 0, 78.01% 100%, 21.99% 100%);--l:0.50"><span>Ver e ouvir</span></div>
+        <div class="pc" style="top:306.5px;left:754.2px"><i></i><b>50%</b></div>
+      </div>
+      <div class="lyw fr hot" data-note="Conversar e discutir: 70%.">
+        <div class="ly dk" style="top:354.3px;height:81.6px;clip-path:polygon(21.43% 0, 78.57% 0, 85.15% 100%, 14.85% 100%);--l:0.67"><span>Conversar e discutir</span></div>
+        <div class="pc" style="top:395.1px;left:824.2px"><i></i><b>70%</b></div>
+      </div>
+      <div class="lyw fr" data-note="Fazer e praticar: 80%.">
+        <div class="ly dk" style="top:442.9px;height:81.6px;clip-path:polygon(14.29% 0, 85.71% 0, 92.29% 100%, 7.71% 100%);--l:0.83"><span>Fazer e praticar</span></div>
+        <div class="pc" style="top:483.6px;left:894.2px"><i></i><b>80%</b></div>
+      </div>
+      <div class="lyw fr" data-note="Ensinar: 95%.">
+        <div class="ly dk" style="top:531.4px;height:81.6px;clip-path:polygon(7.14% 0, 92.86% 0, 99.44% 100%, 0.56% 100%);--l:1.00"><span>Ensinar</span></div>
+        <div class="pc" style="top:572.2px;left:964.2px"><i></i><b>95%</b></div>
+      </div>
   </div>
-  <p class="lead fr pyr-end" data-note="Virada: anotar é ler. Conversar com a IA sobre o que você anotou te leva para 70%.">Anotar é <b>ler</b>. Conversar com a IA sobre as suas anotações é <span class="y">discutir</span>.</p>
+  <div class="pyr-call fr" data-note="Virada: anotar é ler, 10%. Conversar com a IA sobre as anotações é discutir, 70%.">
+    <div class="pyr-vs"><div><b class="dim">10%</b><span>anotar e ler</span></div><em>→</em><div><b class="y">70%</b><span>conversar com a IA sobre o que anotou</span></div></div>
+    <p>Hoje a IA te tira da <b>leitura</b> e te leva para a <span class="y">conversa</span>.</p>
+  </div>
   <p class="pyr-src">Versão popular atribuída a William Glasser. Percentuais ilustrativos.</p>
 </section>
 
